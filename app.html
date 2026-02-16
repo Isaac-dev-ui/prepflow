@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrepFlow App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-slate-100">
+  <!-- Topbar -->
+  <header class="border-b border-white/10 bg-slate-950/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/30 to-emerald-400/20 border border-white/10 grid place-items-center font-extrabold">PF</div>
+        <div>
+          <div class="font-extrabold leading-tight">PrepFlow</div>
+          <div class="text-xs text-slate-400">Interview Prep Tracker</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 flex-wrap justify-end">
+        <button id="seedBtn" class="text-sm px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5">Load Sample</button>
+        <button id="exportBtn" class="text-sm px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5">Export</button>
+        <label class="text-sm px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5 cursor-pointer">
+          Import
+          <input id="importInput" type="file" accept="application/json" class="hidden"/>
+        </label>
+        <button id="clearBtn" class="text-sm px-3 py-2 rounded-xl border border-rose-400/20 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200">Clear</button>
+      </div>
+    </div>
+
+    <!-- Nav Tabs -->
+    <div class="max-w-6xl mx-auto px-4 pb-3">
+      <div class="flex items-center gap-2 flex-wrap">
+        <button data-tab="dashboard" class="tab-btn px-4 py-2 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-sm font-semibold">Dashboard</button>
+        <button data-tab="review" class="tab-btn px-4 py-2 rounded-2xl border border-white/10 hover:bg-white/5 text-sm font-semibold">Review <span id="duePill" class="ml-2 text-xs px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/20 text-emerald-200">0 due</span></button>
+        <button data-tab="analytics" class="tab-btn px-4 py-2 rounded-2xl border border-white/10 hover:bg-white/5 text-sm font-semibold">Analytics</button>
+
+        <div class="ml-auto text-xs text-slate-400">
+          Shortcuts: <span class="text-slate-200">/</span> search · <span class="text-slate-200">N</span> new · <span class="text-slate-200">R</span> review · <span class="text-slate-200">Esc</span> close
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-20 right-4 z-[60] max-w-sm">
+      <div id="toastInner" class="rounded-2xl border border-white/10 bg-slate-950/90 backdrop-blur px-4 py-3 shadow-2xl">
+        <div class="font-semibold" id="toastTitle">Saved</div>
+        <div class="text-sm text-slate-300" id="toastMsg">Your changes were saved.</div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <section id="tab-dashboard" class="tab-panel">
+      <!-- Stats -->
+      <section class="grid md:grid-cols-5 gap-4">
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Total</div>
+          <div id="statTotal" class="text-2xl font-extrabold mt-2">0</div>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Due Today</div>
+          <div id="statDue" class="text-2xl font-extrabold mt-2">0</div>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Overdue</div>
+          <div id="statOverdue" class="text-2xl font-extrabold mt-2">0</div>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Avg Confidence</div>
+          <div id="statConf" class="text-2xl font-extrabold mt-2">0%</div>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Streak</div>
+          <div id="statStreak" class="text-2xl font-extrabold mt-2">0</div>
+          <div class="text-xs text-slate-400 mt-2">Reviewed today: <span id="statReviewedToday" class="text-slate-200 font-semibold">0</span></div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="mt-6 p-5 rounded-3xl border border-white/10 bg-white/5">
+        <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+          <div class="flex flex-wrap gap-3 items-center">
+            <button id="newBtn" class="px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 hover:bg-emerald-500/30 font-semibold">
+              + New Question <span class="text-xs text-emerald-200/80">(N)</span>
+            </button>
+
+            <input id="searchInput"
+              class="w-72 max-w-full px-4 py-2 rounded-2xl border border-white/10 bg-slate-900/40 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+              placeholder="Search… (press /)" />
+
+            <select id="topicFilter" class="px-4 py-2 rounded-2xl border border-white/10 bg-slate-900/40">
+              <option value="all">All topics</option>
+            </select>
+
+            <select id="difficultyFilter" class="px-4 py-2 rounded-2xl border border-white/10 bg-slate-900/40">
+              <option value="all">All difficulty</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+
+            <select id="sortSelect" class="px-4 py-2 rounded-2xl border border-white/10 bg-slate-900/40">
+              <option value="due">Sort: Due date</option>
+              <option value="overdueFirst">Sort: Overdue first</option>
+              <option value="confLow">Sort: Confidence (Low)</option>
+              <option value="confHigh">Sort: Confidence (High)</option>
+              <option value="updated">Sort: Recently updated</option>
+              <option value="title">Sort: Title A–Z</option>
+            </select>
+
+            <label class="inline-flex items-center gap-2 text-sm text-slate-300">
+              <input id="onlyDue" type="checkbox" class="accent-emerald-400"/>
+              Only due
+            </label>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="startReviewBtn" class="px-4 py-2 rounded-2xl bg-sky-500/20 border border-sky-400/30 hover:bg-sky-500/30 font-semibold">
+              Start Review <span class="text-xs text-sky-200/80">(R)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- List -->
+      <section class="mt-6">
+        <div id="emptyState" class="hidden p-10 rounded-3xl border border-white/10 bg-white/5 text-center">
+          <div class="text-xl font-extrabold">No questions yet</div>
+          <div class="mt-2 text-slate-300">Click <strong>New Question</strong> to start building your prep system.</div>
+        </div>
+
+        <div id="list" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
+    </section>
+
+    <!-- REVIEW TAB -->
+    <section id="tab-review" class="tab-panel hidden">
+      <div class="grid lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 p-6 rounded-3xl border border-white/10 bg-white/5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-slate-400">Review session</div>
+              <div class="text-xl font-extrabold mt-1">Practice what’s due</div>
+            </div>
+            <div class="text-sm text-slate-300">
+              Queue: <span id="reviewQueueCount" class="font-bold text-slate-100">0</span>
+            </div>
+          </div>
+
+          <div id="reviewEmpty" class="hidden mt-6 p-10 rounded-3xl border border-white/10 bg-slate-900/30 text-center">
+            <div class="text-xl font-extrabold">Nothing due 🎉</div>
+            <div class="mt-2 text-slate-300">Go back to dashboard and add more questions.</div>
+          </div>
+
+          <div id="reviewCard" class="hidden mt-6">
+            <div class="p-5 rounded-3xl border border-white/10 bg-slate-900/30">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-xs text-slate-400">Question</div>
+                  <div id="reviewTitle" class="text-2xl font-extrabold mt-2">—</div>
+                  <div class="mt-3 text-sm text-slate-300">
+                    Topic: <span id="reviewTopic" class="font-semibold text-slate-100">—</span>
+                    · Difficulty: <span id="reviewDifficulty" class="font-semibold text-slate-100">—</span>
+                    · Current confidence: <span id="reviewConf" class="font-semibold text-slate-100">—</span>%
+                  </div>
+                </div>
+                <span id="reviewDueBadge" class="text-xs px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/20 text-emerald-200">Due</span>
+              </div>
+
+              <div class="mt-6">
+                <div class="flex items-center justify-between">
+                  <div class="text-xs text-slate-400">Your notes / approach</div>
+                  <button id="toggleAnswerBtn" class="px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5 text-sm font-semibold">
+                    Show Answer <span class="text-xs text-slate-400">(Space)</span>
+                  </button>
+                </div>
+
+                <div id="reviewAnswer" class="hidden mt-3 p-4 rounded-2xl border border-white/10 bg-white/5 text-slate-200 whitespace-pre-wrap"></div>
+                <div id="reviewNoNotes" class="hidden mt-3 p-4 rounded-2xl border border-white/10 bg-white/5 text-slate-300">
+                  No notes yet. Add notes to make review mode powerful.
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <div class="text-xs text-slate-400 mb-2">Rate your recall (keys 1–4)</div>
+                <div class="grid sm:grid-cols-4 gap-2">
+                  <button data-rate="0" class="rate-btn px-4 py-3 rounded-2xl border border-rose-400/20 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 font-extrabold">
+                    1 · Again
+                  </button>
+                  <button data-rate="1" class="rate-btn px-4 py-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 font-extrabold">
+                    2 · Hard
+                  </button>
+                  <button data-rate="2" class="rate-btn px-4 py-3 rounded-2xl border border-sky-400/20 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 font-extrabold">
+                    3 · Good
+                  </button>
+                  <button data-rate="3" class="rate-btn px-4 py-3 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 font-extrabold">
+                    4 · Easy
+                  </button>
+                </div>
+                <div class="mt-3 text-sm text-slate-400">
+                  Next due will be scheduled automatically (spaced repetition).
+                </div>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <button id="editFromReviewBtn" class="px-4 py-2 rounded-2xl border border-white/10 hover:bg-white/5 font-semibold">
+                  Edit
+                </button>
+                <div class="text-sm text-slate-400">
+                  Remaining: <span id="reviewRemaining" class="text-slate-100 font-bold">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review sidebar -->
+        <div class="p-6 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Queue</div>
+          <div class="text-xl font-extrabold mt-1">Up next</div>
+
+          <div id="reviewQueueList" class="mt-4 space-y-2"></div>
+
+          <div class="mt-6 p-4 rounded-2xl border border-white/10 bg-slate-900/30 text-sm text-slate-300">
+            Tip: Add better notes to each question (approach + complexity + edge cases). That’s what makes this app “real”.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS TAB -->
+    <section id="tab-analytics" class="tab-panel hidden">
+      <div class="grid lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 p-6 rounded-3xl border border-white/10 bg-white/5">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-400">Analytics</div>
+              <div class="text-xl font-extrabold mt-1">Progress overview</div>
+            </div>
+            <button id="refreshChartsBtn" class="px-4 py-2 rounded-2xl border border-white/10 hover:bg-white/5 text-sm font-semibold">Refresh</button>
+          </div>
+
+          <div class="mt-6 grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl border border-white/10 bg-slate-900/30">
+              <div class="text-sm font-bold">Confidence distribution</div>
+              <canvas id="chartConfidence" class="mt-3 w-full" height="180"></canvas>
+            </div>
+            <div class="p-4 rounded-2xl border border-white/10 bg-slate-900/30">
+              <div class="text-sm font-bold">Due timeline (next 14 days)</div>
+              <canvas id="chartDue" class="mt-3 w-full" height="180"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-3xl border border-white/10 bg-white/5">
+          <div class="text-xs text-slate-400">Insights</div>
+          <div class="text-xl font-extrabold mt-1">Weak areas</div>
+
+          <div id="weakTopics" class="mt-4 space-y-2"></div>
+
+          <div class="mt-6 p-4 rounded-2xl border border-white/10 bg-slate-900/30 text-sm text-slate-300">
+            Weak areas are calculated using low-confidence + overdue items.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL (Create/Edit) -->
+  <div id="modalOverlay" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50"></div>
+
+  <div id="modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-3xl border border-white/10 bg-slate-950 shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <div id="modalTitle" class="font-extrabold text-lg">New Question</div>
+          <div class="text-xs text-slate-400">Everything saves automatically</div>
+        </div>
+        <button id="closeModal" class="px-3 py-2 rounded-xl border border-white/10 hover:bg-white/5">Esc</button>
+      </div>
+
+      <form id="questionForm" class="p-5 grid gap-4">
+        <input type="hidden" id="editId" />
+
+        <div>
+          <label class="text-sm text-slate-300">Title</label>
+          <input id="qTitle" required class="mt-1 w-full px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/40 focus:outline-none focus:ring-2 focus:ring-sky-500/40"
+                 placeholder="e.g. Two Sum — explain approach + complexity" />
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-slate-300">Topic</label>
+            <input id="qTopic" class="mt-1 w-full px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/40"
+                   placeholder="e.g. Arrays, HashMap, DP, C++ STL" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Difficulty</label>
+            <select id="qDifficulty" class="mt-1 w-full px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/40">
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-slate-300">Confidence (%)</label>
+            <input id="qConfidence" type="range" min="0" max="100" value="50" class="mt-2 w-full accent-emerald-400" />
+            <div class="mt-1 text-sm text-slate-300">Value: <span id="confLabel" class="font-bold">50</span>%</div>
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Next review date</label>
+            <input id="qDue" type="date" class="mt-1 w-full px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/40" />
+            <div class="mt-1 text-xs text-slate-400">Leave empty to auto-schedule.</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm text-slate-300">Notes / Answer (what you’ll reveal in review mode)</label>
+          <textarea id="qNotes" rows="6" class="mt-1 w-full px-4 py-3 rounded-2xl border border-white/10 bg-slate-900/40"
+                    placeholder="Approach, steps, time/space complexity, edge cases, common mistakes..."></textarea>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-3 p-4 rounded-2xl border border-white/10 bg-white/5 text-sm text-slate-300">
+          <div>Reps: <b id="metaReps">0</b></div>
+          <div>Interval: <b id="metaInterval">0</b> days</div>
+          <div>Ease: <b id="metaEase">2.50</b></div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 justify-end pt-2">
+          <button type="button" id="deleteBtn" class="hidden px-4 py-3 rounded-2xl border border-rose-400/20 bg-rose-500/10 hover:bg-rose-500/20 text-rose-200 font-semibold">
+            Delete
+          </button>
+          <button type="button" id="reviewBtn" class="px-4 py-3 rounded-2xl border border-sky-400/20 bg-sky-500/10 hover:bg-sky-500/20 text-sky-200 font-semibold">
+            Mark Reviewed Today
+          </button>
+          <button type="submit" class="px-4 py-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 hover:bg-emerald-500/30 font-extrabold">
+            Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

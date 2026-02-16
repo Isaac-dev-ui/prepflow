@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrepFlow — Interview Prep Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+  <header class="border-b border-white/10 bg-slate-950/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/30 to-emerald-400/20 border border-white/10 grid place-items-center font-extrabold">PF</div>
+        <div>
+          <div class="font-extrabold leading-tight">PrepFlow</div>
+          <div class="text-xs text-slate-400">Track · Practice · Improve</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-3">
+        <a href="#features" class="text-sm text-slate-300 hover:text-white">Features</a>
+        <a href="#proof" class="text-sm text-slate-300 hover:text-white">Why it works</a>
+        <a href="app.html" class="text-sm font-semibold px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/30 hover:bg-sky-500/30">Open App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="max-w-6xl mx-auto px-4 py-16">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-slate-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Offline-first · Tailwind · Vanilla JS
+          </div>
+          <h1 class="mt-4 text-4xl md:text-5xl font-extrabold tracking-tight">
+            A clean SaaS-style tracker for your interview prep.
+          </h1>
+          <p class="mt-4 text-slate-300 leading-relaxed">
+            Log questions, rate confidence, schedule reviews, and watch your progress improve.
+            Built with HTML + Tailwind + JavaScript — perfect for a portfolio.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="app.html" class="px-5 py-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 hover:bg-emerald-500/30 font-semibold">
+              Start Tracking
+            </a>
+            <a href="#features" class="px-5 py-3 rounded-2xl border border-white/10 hover:bg-white/5 font-semibold">
+              See Features
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-2xl border border-white/10 bg-white/5">
+              <div class="text-slate-400">Built for</div>
+              <div class="font-bold">Students</div>
+            </div>
+            <div class="p-4 rounded-2xl border border-white/10 bg-white/5">
+              <div class="text-slate-400">Includes</div>
+              <div class="font-bold">Analytics</div>
+            </div>
+            <div class="p-4 rounded-2xl border border-white/10 bg-white/5">
+              <div class="text-slate-400">Works</div>
+              <div class="font-bold">Offline</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/5 to-white/0 p-6">
+          <div class="rounded-2xl border border-white/10 bg-slate-900/40 p-5">
+            <div class="flex items-center justify-between">
+              <div class="font-bold">Today’s Focus</div>
+              <div class="text-xs text-slate-400">Demo preview</div>
+            </div>
+            <div class="mt-4 space-y-3">
+              <div class="p-4 rounded-2xl border border-white/10 bg-white/5">
+                <div class="flex items-center justify-between">
+                  <div class="font-semibold">Two Sum</div>
+                  <span class="text-xs px-2 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/20 text-emerald-200">Due</span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Topic: Arrays · Difficulty: Easy · Confidence: 60%</div>
+              </div>
+              <div class="p-4 rounded-2xl border border-white/10 bg-white/5">
+                <div class="flex items-center justify-between">
+                  <div class="font-semibold">LRU Cache</div>
+                  <span class="text-xs px-2 py-1 rounded-full bg-sky-500/15 border border-sky-400/20 text-sky-200">Next</span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Topic: HashMap · Difficulty: Hard · Confidence: 35%</div>
+              </div>
+              <div class="p-4 rounded-2xl border border-white/10 bg-white/5">
+                <div class="flex items-center justify-between">
+                  <div class="font-semibold">Explain Big-O</div>
+                  <span class="text-xs px-2 py-1 rounded-full bg-white/10 border border-white/10 text-slate-200">Warmup</span>
+                </div>
+                <div class="mt-2 text-xs text-slate-400">Topic: Fundamentals · Difficulty: Medium · Confidence: 75%</div>
+              </div>
+            </div>
+            <a href="app.html" class="mt-5 inline-flex w-full items-center justify-center px-4 py-3 rounded-2xl bg-sky-500/20 border border-sky-400/30 hover:bg-sky-500/30 font-semibold">
+              Open the app
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="max-w-6xl mx-auto px-4 pb-14">
+      <h2 class="text-2xl font-extrabold">Features that make it portfolio-ready</h2>
+      <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="font-bold">CRUD + LocalStorage</div>
+          <p class="mt-2 text-slate-300 text-sm">Create, edit, delete questions. Data persists offline.</p>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="font-bold">Search + Filter + Sort</div>
+          <p class="mt-2 text-slate-300 text-sm">Find questions fast and organize by confidence/difficulty.</p>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="font-bold">Analytics Dashboard</div>
+          <p class="mt-2 text-slate-300 text-sm">Charts for progress, due items, streak, and weak topics.</p>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="font-bold">Review Mode</div>
+          <p class="mt-2 text-slate-300 text-sm">Quick practice sessions + spaced review dates.</p>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="font-bold">Import / Export</div>
+          <p class="mt-2 text-slate-300 text-sm">Backup JSON and restore anywhere.</p>
+        </div>
+        <div class="p-5 rounded-3xl border border-white/10 bg-white/5">
+          <div class="font-bold">Keyboard Shortcuts</div>
+          <p class="mt-2 text-slate-300 text-sm">Speed workflow: / search, N new, Esc close.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="max-w-6xl mx-auto px-4 pb-20">
+      <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/5 to-white/0 p-6">
+        <h2 class="text-2xl font-extrabold">Why this project wins interviews</h2>
+        <ul class="mt-4 space-y-2 text-slate-300">
+          <li>✅ Looks like a real SaaS product (landing + app pages)</li>
+          <li>✅ Shows state management, filtering, UI design, persistence</li>
+          <li>✅ Easy to deploy and demo live</li>
+        </ul>
+        <a href="app.html" class="mt-6 inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 hover:bg-emerald-500/30 font-semibold">
+          Build inside the app
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-400">
+      PrepFlow · HTML + Tailwind + JavaScript
+    </div>
+  </footer>
+</body>
+</html>
